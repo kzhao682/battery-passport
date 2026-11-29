@@ -11,6 +11,13 @@ battery passport: each field has a value, unit, page number and a verbatim quote
   `make v1` / `make v2`.
   `--verify-only`, `make devset-verify` and `make test` are free and fine to run.
 
+## Tests and gold labels
+
+- Never modify files in tests/ or evals/labels/ unless I explicitly ask.
+- If a test seems wrong, stop and explain why instead of changing it.
+- Never add skip/xfail, broad try/except, or mocks of the function under test.
+- After changes, report: tests run, pass/fail counts, and any test files touched.
+
 ## Run
 
 Reminder: commands below that call the API need Kevin's OK first (see Ground rules).
