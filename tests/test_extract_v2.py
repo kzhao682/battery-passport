@@ -1,3 +1,4 @@
+import base64
 import json
 from types import SimpleNamespace
 from typing import get_origin
@@ -53,6 +54,8 @@ def test_extract_v2_one_call_per_group_and_stamped(monkeypatch, tmp_path):
         {"type": "json_schema", "schema": anthropic.transform_schema(v2.api_group_model(g))}
         for g in GROUPS
     ]
+    sources = [c["messages"][0]["content"][0]["source"] for c in calls]
+    assert [base64.standard_b64decode(s["data"]) for s in sources] == [b"%PDF-1.4"] * len(GROUPS)
     assert all("cache_control" not in c["messages"][0]["content"][0] for c in calls)
     assert set(result) == set(DatasheetExtraction.model_fields)
     assert result["general"]["model"]["document_id"] == "a.pdf"

@@ -1,5 +1,7 @@
 """Quote checking on plain text (check_quotes), so no PDF is needed."""
 
+import pytest
+
 from battery_passport.validate import check_quotes
 
 
@@ -60,3 +62,10 @@ def test_absent_values_are_skipped():
 def test_counts_only_filled_fields():
     result = {"g": {"a": {"value": 1, "page": 1, "quote": "one"}, "b": [{"value": 2, "page": 1, "quote": "two"}]}}
     assert check_quotes(result, ["one two"]) == ([], 2)
+
+
+@pytest.mark.parametrize("quote", ["", "   ", "...", "…"])
+def test_quote_with_no_text_does_not_pass(quote):
+    # Regression: all() over no parts is True, so an empty quote used to verify.
+    problems, checked = check_quotes(ev(quote), ["page one"])
+    assert checked == 1 and len(problems) == 1

@@ -1,4 +1,6 @@
-from battery_passport.evaluate import score_field, summarize, values_equal
+import json
+
+from battery_passport.evaluate import main, run, score_field, summarize, values_equal
 
 
 def e(value, unit=None, page=1, **kw):
@@ -81,3 +83,49 @@ def test_battery_type_rejects_other_form_factor_assembly_or_none():
     path = "general.battery_type"
     for out in ["Cell, prismatic", "Cylindrical battery pack", "LYP type battery cell", "Prismatic or cylindrical cell"]:
         assert score_field(e("Cell, cylindrical"), e(out), path)["wrong"] == 1, out
+
+
+def test_missing_output_fails_the_eval_and_saves_nothing(tmp_path, monkeypatch):
+    # Regression: a missing output was left out of the totals, so a partial run looked complete.
+    monkeypatch.chdir(tmp_path)
+    labels, outputs = tmp_path / "evals" / "labels", tmp_path / "outs"
+    labels.mkdir(parents=True)
+    outputs.mkdir()
+    gold = json.dumps({"labelled": True, "general": {"model": {"value": "X"}}})
+    (labels / "a.json").write_text(gold)
+    (labels / "b.json").write_text(gold)
+    (outputs / "a.json").write_text(gold)
+    assert main(["--outputs-dir", "outs"]) == 1
+    assert not (tmp_path / "evals" / "results" / "outs.json").exists()
+
+    (outputs / "b.json").write_text(gold)
+    assert main(["--outputs-dir", "outs"]) == 0
+    assert (tmp_path / "evals" / "results" / "outs.json").exists()
+
+
+def test_run_totals_recall_precision_and_page_accuracy_across_files(tmp_path):
+    def save(folder, name, general, materials=None, performance=None, **top):
+        folder.mkdir(exist_ok=True)
+        data = {"general": general, "materials": materials or {}, "performance": performance or {}}
+        (folder / name).write_text(json.dumps({**data, **top}))
+
+    labels, outputs = tmp_path / "labels", tmp_path / "outputs"
+    # a: 1 correct, 1 wrong, 1 missed, 1 extra
+    save(labels, "a.json", {"model": e("X"), "weight": e(5, "g")},
+         performance={"nominal_voltage": e(3.2, "V")}, labelled=True)
+    save(outputs, "a.json", {"model": e("X"), "weight": e(6, "g")}, materials={"chemistry": e("LFP")})
+    # b: 3 correct (one on the wrong page), 2 extra
+    save(labels, "b.json", {"model": e("Y"), "weight": e(7, "g")},
+         performance={"nominal_voltage": e(3.6, "V", page=3)}, labelled=True)
+    save(outputs, "b.json", {"model": e("Y"), "weight": e(7, "g")},
+         materials={"chemistry": e("NMC"), "cathode_material": e("NMC811")},
+         performance={"nominal_voltage": e(3.6, "V", page=4)})
+    # c: an unlabelled template must not be scored
+    save(labels, "c.json", {"model": e("Z")}, labelled=False)
+    save(outputs, "c.json", {})
+
+    res = run(labels_dir=labels, outputs_dir=outputs)
+    o = res["overall"]
+    assert sorted(res["files"]) == ["a", "b"]
+    assert (o["correct"], o["wrong"], o["missed"], o["hallucinated"]) == (4, 1, 1, 3)
+    assert o["recall"] == 4 / 6 and o["precision"] == 4 / 8 and o["page_accuracy"] == 3 / 4

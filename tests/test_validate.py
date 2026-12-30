@@ -52,3 +52,16 @@ def test_iter_raw_evidence_paths_and_malformed_input():
         "b": "not a dict",
     }
     assert [path for path, _ in iter_raw_evidence(result)] == ["a.x", "a.y[0]", "a.y[2]"]
+
+
+def test_unknown_group_and_field_names_are_flagged():
+    # Regression: Pydantic silently ignores extra keys, so a typo used to pass.
+    result = {"general": {"manufactuer": {"value": "EVE"}}, "perfomance": {}}
+    assert validate(result) == ["general.manufactuer: unknown field", "perfomance: unknown group"]
+
+
+def test_unknown_names_are_reported_alongside_shape_errors():
+    result = {"general": {"manufactuer": None, "model": {"unit": "x"}}}
+    problems = validate(result)
+    assert "general.manufactuer: unknown field" in problems
+    assert any(p.startswith("general.model.value") for p in problems)

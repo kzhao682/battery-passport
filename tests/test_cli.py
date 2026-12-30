@@ -131,3 +131,16 @@ def test_devset_with_a_missing_file_exits_with_a_clear_message(work, calls):
 def test_verify_only_batch_fails_when_output_is_missing(work, calls):
     assert cli.run_batch(batch_args(verify_only=True)) == 1
     assert calls == []
+
+
+def test_batch_with_a_verify_failure_exits_1(work, calls, monkeypatch):
+    monkeypatch.setattr(cli, "verify_quotes", lambda result, pdf: (["bad quote"], 1))
+    assert cli.run_batch(batch_args(verify=True)) == 1
+
+
+def test_verify_only_checks_saved_quotes_without_extracting(work, calls, monkeypatch):
+    cli.run_batch(batch_args())  # saves outputs with the fake extract
+    calls.clear()
+    monkeypatch.setattr(cli, "verify_quotes", lambda result, pdf: (["bad quote"], 1))
+    assert cli.run_batch(batch_args(verify_only=True)) == 1
+    assert calls == []
