@@ -100,3 +100,25 @@ def test_upload_only_calls_the_api_when_asked(
     assert all(c.name == "a.pdf" and ".." not in c.parts for c in calls)
     assert len(list(tmp_path.glob("outputs/app/*.json"))) == expected_calls
     assert len(shown) == (len(presses) if expected_calls else 0)
+
+
+@pytest.mark.parametrize(
+    "setting, views",
+    [
+        (None, ["demo"]),
+        ("", ["demo"]),
+        ("0", ["demo"]),
+        ("true", ["demo"]),  # only exactly "1" turns extraction on
+        ("1", ["upload"]),
+    ],
+)
+def test_upload_is_only_offered_when_extraction_is_allowed(monkeypatch, setting, views):
+    monkeypatch.delenv("ALLOW_EXTRACT", raising=False)
+    if setting is not None:
+        monkeypatch.setenv("ALLOW_EXTRACT", setting)
+    opened = []
+    for name in ("demo", "saved", "upload"):
+        monkeypatch.setattr(app, f"{name}_view", lambda name=name: opened.append(name))
+    monkeypatch.setattr(app.st, "radio", lambda *a, **kw: "Upload a PDF")
+    app.main()
+    assert opened == views

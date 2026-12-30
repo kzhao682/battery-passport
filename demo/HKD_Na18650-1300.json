@@ -1,0 +1,260 @@
+{
+  "result": {
+    "general": {
+      "manufacturer": {
+        "value": "Shenzhen Zhonghuajia Technology Co.,Ltd.",
+        "unit": null,
+        "conditions": null,
+        "page": 4,
+        "quote": "本规格书适用于深圳市种花家科技有限公司生产的钠离子电芯。",
+        "confidence": "high",
+        "note": "English name taken from the page header; the quoted Chinese sentence names the manufacturer (SZ ZHONGHUAJIA TECH LTD).",
+        "document_id": "HKD_Na18650-1300.pdf"
+      },
+      "model": {
+        "value": "18650-1300mAh",
+        "unit": null,
+        "conditions": null,
+        "page": 1,
+        "quote": "18650-1300mAh",
+        "confidence": "high",
+        "note": "Type is stated as High Rate.",
+        "document_id": "HKD_Na18650-1300.pdf"
+      },
+      "battery_type": {
+        "value": "Cell, cylindrical (18650)",
+        "unit": null,
+        "conditions": null,
+        "page": 4,
+        "quote": "2.1 Cell",
+        "confidence": "medium",
+        "note": "Cell level is stated. Cylindrical form is inferred from the 18650 designation and the assembly drawing.",
+        "document_id": "HKD_Na18650-1300.pdf"
+      },
+      "weight": null,
+      "dimensions": {
+        "value": {
+          "diameter": 18.25,
+          "height": 65.5
+        },
+        "unit": "mm",
+        "conditions": null,
+        "page": 4,
+        "quote": "18.25±0.20 ... 65.50±0.30",
+        "confidence": "medium",
+        "note": "Tolerances: diameter ±0.20 mm, height ±0.30 mm. The document does not say whether terminals are included in the height.",
+        "document_id": "HKD_Na18650-1300.pdf"
+      }
+    },
+    "materials": {
+      "chemistry": {
+        "value": "Na-ion",
+        "unit": null,
+        "conditions": null,
+        "page": 1,
+        "quote": "Na-ion Cell Specification",
+        "confidence": "high",
+        "note": null,
+        "document_id": "HKD_Na18650-1300.pdf"
+      },
+      "cathode_material": null,
+      "anode_material": null,
+      "electrolyte": null
+    },
+    "performance": {
+      "rated_capacity": [
+        {
+          "value": 1300,
+          "unit": "mAh",
+          "conditions": "Typical capacity, discharge 0.2C, cut-off voltage 1.8V",
+          "page": 4,
+          "quote": "1300mAh",
+          "confidence": "high",
+          "note": "Typical capacity.",
+          "document_id": "HKD_Na18650-1300.pdf"
+        },
+        {
+          "value": 1220,
+          "unit": "mAh",
+          "conditions": "Minimum capacity, discharge 0.2C, cut-off voltage 1.8V",
+          "page": 4,
+          "quote": "1220mAh",
+          "confidence": "high",
+          "note": "Minimum capacity.",
+          "document_id": "HKD_Na18650-1300.pdf"
+        }
+      ],
+      "nominal_voltage": {
+        "value": 3.0,
+        "unit": "V",
+        "conditions": null,
+        "page": 4,
+        "quote": "3.0V",
+        "confidence": "high",
+        "note": null,
+        "document_id": "HKD_Na18650-1300.pdf"
+      },
+      "min_voltage": {
+        "value": 1.8,
+        "unit": "V",
+        "conditions": null,
+        "page": 5,
+        "quote": "1.8V",
+        "confidence": "high",
+        "note": "Discharge cut-off voltage.",
+        "document_id": "HKD_Na18650-1300.pdf"
+      },
+      "max_voltage": {
+        "value": 4.0,
+        "unit": "V",
+        "conditions": null,
+        "page": 4,
+        "quote": "4.0V",
+        "confidence": "high",
+        "note": "Charge cut-off voltage. Maximum float voltage is 3.95V.",
+        "document_id": "HKD_Na18650-1300.pdf"
+      },
+      "rated_energy": null,
+      "max_charge_current": [
+        {
+          "value": 3900,
+          "unit": "mA",
+          "conditions": "End of charge voltage 3.95V",
+          "page": 4,
+          "quote": "3900mA",
+          "confidence": "high",
+          "note": null,
+          "document_id": "HKD_Na18650-1300.pdf"
+        },
+        {
+          "value": 2600,
+          "unit": "mA",
+          "conditions": "End of charge voltage 4.0V",
+          "page": 4,
+          "quote": "2600mA",
+          "confidence": "high",
+          "note": null,
+          "document_id": "HKD_Na18650-1300.pdf"
+        }
+      ],
+      "max_discharge_current": [
+        {
+          "value": 26000,
+          "unit": "mA",
+          "conditions": "Maximum discharge current, 20C, continuous",
+          "page": 5,
+          "quote": "26000mA",
+          "confidence": "high",
+          "note": null,
+          "document_id": "HKD_Na18650-1300.pdf"
+        },
+        {
+          "value": 39000,
+          "unit": "mA",
+          "conditions": "Instantaneous maximum discharge current, 30C, ≤5s",
+          "page": 5,
+          "quote": "39000mA",
+          "confidence": "high",
+          "note": "Pulse value.",
+          "document_id": "HKD_Na18650-1300.pdf"
+        }
+      ],
+      "internal_resistance": [
+        {
+          "value": 20,
+          "unit": "mOhm",
+          "conditions": "AC 1kHz after standard charge",
+          "page": 4,
+          "quote": "≤20mΩ",
+          "confidence": "high",
+          "note": "Stated as a maximum (≤).",
+          "document_id": "HKD_Na18650-1300.pdf"
+        }
+      ],
+      "self_discharge_rate": {
+        "value": 90,
+        "unit": "% of Cmin",
+        "conditions": "Charged with standard charge, rested open circuit 28 d at 25±2 degC, then discharged at 0.5C to 1.8V (retention capacity)",
+        "page": 7,
+        "quote": "剩余容量≥90%Cmin",
+        "confidence": "medium",
+        "note": "Minimum retention capacity. Recovered capacity is ≥95% Cmin.",
+        "document_id": "HKD_Na18650-1300.pdf"
+      },
+      "round_trip_efficiency": null
+    },
+    "durability": {
+      "cycle_life": [
+        {
+          "value": 1000,
+          "unit": "cycles",
+          "conditions": "25±2 degC, charge 1.0C to 4.0V then CV until ≤0.05C, rest 0.5h, discharge 1.0C to 1.8V; capacity ≥85% after 1000 cycles",
+          "page": 6,
+          "quote": "1000Cycles≥85%",
+          "confidence": "medium",
+          "note": "Test criterion: capacity retention ≥85% at 1000 cycles.",
+          "document_id": "HKD_Na18650-1300.pdf"
+        }
+      ],
+      "end_of_life_threshold": null,
+      "calendar_life": null
+    },
+    "operating_conditions": {
+      "charge_temperature": {
+        "value": {
+          "min": -10,
+          "max": 45
+        },
+        "unit": "degC",
+        "conditions": "Continuous charging, current limited by temperature band: -10~0 ≤0.1C (charging not recommended), 0~10 ≤0.2C, 10~20 ≤0.5C, 20~25 ≤1C, 25~35 ≤3C, 35~45 ≤1C",
+        "page": 5,
+        "quote": "Continuous charging",
+        "confidence": "medium",
+        "note": "Range derived from the lowest and highest bands in the table.",
+        "document_id": "HKD_Na18650-1300.pdf"
+      },
+      "discharge_temperature": {
+        "value": {
+          "min": -40,
+          "max": 60
+        },
+        "unit": "degC",
+        "conditions": "Continuous discharging, current limited by temperature band: -40~0 ≤1C, 0~20 ≤3C, 20~45 ≤20C, 45~60 ≤1C",
+        "page": 5,
+        "quote": "Continuous discharging",
+        "confidence": "medium",
+        "note": "Range derived from the lowest and highest bands in the table.",
+        "document_id": "HKD_Na18650-1300.pdf"
+      },
+      "storage_temperature": [
+        {
+          "value": {
+            "min": -10,
+            "max": 40
+          },
+          "unit": "degC",
+          "conditions": "Less than 1 month",
+          "page": 5,
+          "quote": "- 10℃~+40℃",
+          "confidence": "high",
+          "note": null,
+          "document_id": "HKD_Na18650-1300.pdf"
+        },
+        {
+          "value": {
+            "min": -10,
+            "max": 35
+          },
+          "unit": "degC",
+          "conditions": "Less than 6 months",
+          "page": 5,
+          "quote": "- 10℃~+35℃",
+          "confidence": "high",
+          "note": null,
+          "document_id": "HKD_Na18650-1300.pdf"
+        }
+      ]
+    }
+  },
+  "problems": []
+}

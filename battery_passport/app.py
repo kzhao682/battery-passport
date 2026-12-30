@@ -1,20 +1,26 @@
-"""Upload page (Day 6): pick a saved extraction or upload a PDF, see each field with its source.
+"""Web page: each extracted field with its source.
 
-    make app        # or: .venv/bin/python -m streamlit run battery_passport/app.py
+    make app        # local: saved outputs and PDF upload
 
-Opening a saved output is free. The only API call is behind the "Extract" button, and its result
-is kept in outputs/app/ so the same file is never paid for twice.
+By default (as deployed) it only shows the committed results in demo/ and cannot call the API.
+ALLOW_EXTRACT=1, which `make app` sets, adds saved outputs and upload. The only API call is behind
+the "Extract" button, and its result is kept in outputs/app/ so a file is never paid for twice.
 """
 
 import hashlib
 import json
+import os
+import sys
 import tempfile
 from pathlib import Path
 
 import anthropic
 import streamlit as st
 
-# Absolute imports: Streamlit runs this file as a script, not as part of the package.
+# `streamlit run` puts only this file's folder on the path, so add the repo root for the package.
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+from battery_passport.demo import DEMO_DIR
 from battery_passport.extract import ExtractionError, extract
 from battery_passport.labels import field_paths
 from battery_passport.normalize import normalize
@@ -81,6 +87,10 @@ def show_result(result: dict, pdf_path: Path | None) -> None:
         problems, _ = verify_quotes(result, pdf_path)
     else:
         st.info("The PDF isn't in documents/, so quotes can't be checked.")
+    show_table(result, problems)
+
+
+def show_table(result: dict, problems: list[str] | None) -> None:
     rows = table_rows(result, problems)
     found = sum(r["status"] != "not stated" for r in rows)
     st.write(f"{found} values, {len(rows) - found} fields not stated, "
@@ -100,6 +110,16 @@ def saved_view() -> None:
     result = json.loads(path.read_text())
     stem = path.parent == APP_DIR and path.stem.rsplit("-", 1)[0] or path.stem
     show_result(result, DOCUMENTS_DIR / f"{stem}.pdf")
+
+
+def demo_view() -> None:
+    files = sorted(DEMO_DIR.glob("*.json"))
+    if not files:
+        st.info("No demo results yet.")
+        return
+    path = st.selectbox("Datasheet", files, format_func=lambda p: p.stem)
+    data = json.loads(path.read_text())
+    show_table(data["result"], data["problems"])
 
 
 def upload_view() -> None:
@@ -131,6 +151,12 @@ def upload_view() -> None:
 def main() -> None:
     st.set_page_config(page_title="Battery passport extractor", layout="wide")
     st.title("Battery passport extractor")
+    st.caption("Model output, not reviewed by a person. On 5 hand-labelled datasheets the extractor "
+               "found 97% of the labelled values. That set is small and was partly tidied after "
+               "seeing model output, so treat the figure as optimistic.")
+    if os.environ.get("ALLOW_EXTRACT") != "1":
+        demo_view()
+        return
     mode = st.radio("Source", ["Saved output", "Upload a PDF"], horizontal=True)
     saved_view() if mode == "Saved output" else upload_view()
 

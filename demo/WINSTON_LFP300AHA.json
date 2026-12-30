@@ -1,0 +1,174 @@
+{
+  "result": {
+    "general": {
+      "manufacturer": {
+        "value": "GWL a.s.",
+        "unit": null,
+        "conditions": null,
+        "page": 3,
+        "quote": "GWL a.s.",
+        "confidence": "medium",
+        "note": "GWL appears as the datasheet publisher and distributor; the document does not say it makes the cell. The cell is marketed as Winston.",
+        "document_id": "WINSTON_LFP300AHA.pdf"
+      },
+      "model": {
+        "value": "LFP300AHA",
+        "unit": null,
+        "conditions": null,
+        "page": 2,
+        "quote": "LFP300AHA",
+        "confidence": "high",
+        "note": "Alternative markings: TS-LFP300AHA, TS-LYP300AHA",
+        "document_id": "WINSTON_LFP300AHA.pdf"
+      },
+      "battery_type": {
+        "value": "Cell, prismatic",
+        "unit": null,
+        "conditions": null,
+        "page": 1,
+        "quote": "Winston LFP300AHA cell",
+        "confidence": "medium",
+        "note": "The document calls the product a cell. The prismatic form factor is inferred from the image and dimensions and is not stated in text.",
+        "document_id": "WINSTON_LFP300AHA.pdf"
+      },
+      "weight": {
+        "value": 9.7,
+        "unit": "kg",
+        "conditions": null,
+        "page": 2,
+        "quote": "9,7 kg",
+        "confidence": "high",
+        "note": "Tolerance +/- 150 g",
+        "document_id": "WINSTON_LFP300AHA.pdf"
+      },
+      "dimensions": {
+        "value": {
+          "length": 363,
+          "width": 303.9,
+          "thickness": 55.5
+        },
+        "unit": "mm",
+        "conditions": null,
+        "page": 2,
+        "quote": "363 x 303.9 x 55,5",
+        "confidence": "medium",
+        "note": "Tolerance +/- 2 mm. The document does not say whether terminals are included. The drawing shows 303.9 mm overall and 297.7 mm for the second height-type dimension. The assignment of length, width and thickness follows the drawing.",
+        "document_id": "WINSTON_LFP300AHA.pdf"
+      }
+    },
+    "materials": {
+      "chemistry": {
+        "value": "LFP",
+        "unit": null,
+        "conditions": null,
+        "page": 2,
+        "quote": "LFP300AHA",
+        "confidence": "low",
+        "note": "Chemistry is only implied by the model name. The charts refer to 'LYP type battery' and the alternative marking is TS-LYP300AHA.",
+        "document_id": "WINSTON_LFP300AHA.pdf"
+      },
+      "cathode_material": null,
+      "anode_material": null,
+      "electrolyte": null
+    },
+    "performance": {
+      "rated_capacity": [
+        {
+          "value": 300,
+          "unit": "Ah",
+          "conditions": null,
+          "page": 2,
+          "quote": "300 Ah",
+          "confidence": "high",
+          "note": "Tolerance +/- 5%. No C-rate is given for the capacity measurement.",
+          "document_id": "WINSTON_LFP300AHA.pdf"
+        }
+      ],
+      "nominal_voltage": {
+        "value": 3.3,
+        "unit": "V",
+        "conditions": "Operating voltage under load is 3.0 V",
+        "page": 2,
+        "quote": "3.3 V",
+        "confidence": "high",
+        "note": null,
+        "document_id": "WINSTON_LFP300AHA.pdf"
+      },
+      "min_voltage": {
+        "value": 2.8,
+        "unit": "V",
+        "conditions": "Operating voltage at 80% DOD",
+        "page": 2,
+        "quote": "max 3.8V - min 2.8V",
+        "confidence": "medium",
+        "note": "The deep discharge voltage of 2.5 V is the damage limit, below which the cell is damaged.",
+        "document_id": "WINSTON_LFP300AHA.pdf"
+      },
+      "max_voltage": {
+        "value": 3.8,
+        "unit": "V",
+        "conditions": "Operating voltage at 80% DOD",
+        "page": 2,
+        "quote": "max 3.8V - min 2.8V",
+        "confidence": "medium",
+        "note": "The maximal charge voltage of 4 V is the damage limit, above which the cell is damaged.",
+        "document_id": "WINSTON_LFP300AHA.pdf"
+      },
+      "rated_energy": null,
+      "max_charge_current": [
+        {
+          "value": 900,
+          "unit": "A",
+          "conditions": "< 3 C with battery temperature monitoring",
+          "page": 2,
+          "quote": "< 900 A",
+          "confidence": "high",
+          "note": "The optimal charge current is < 150 A (0.5 C).",
+          "document_id": "WINSTON_LFP300AHA.pdf"
+        }
+      ],
+      "max_discharge_current": [
+        {
+          "value": 900,
+          "unit": "A",
+          "conditions": "3 C, continuous for max 15 minutes from full charge",
+          "page": 2,
+          "quote": "< 900 A",
+          "confidence": "high",
+          "note": "Continuous maximum.",
+          "document_id": "WINSTON_LFP300AHA.pdf"
+        },
+        {
+          "value": 3000,
+          "unit": "A",
+          "conditions": "10 C, maximal 5 seconds in 1 minute",
+          "page": 2,
+          "quote": "< 3000 A",
+          "confidence": "high",
+          "note": "Peak pulse.",
+          "document_id": "WINSTON_LFP300AHA.pdf"
+        }
+      ],
+      "internal_resistance": [],
+      "self_discharge_rate": null,
+      "round_trip_efficiency": null
+    },
+    "durability": {
+      "cycle_life": [],
+      "end_of_life_threshold": null,
+      "calendar_life": null
+    },
+    "operating_conditions": {
+      "charge_temperature": {
+        "min": null,
+        "max": 65
+      },
+      "discharge_temperature": {
+        "min": null,
+        "max": 65
+      },
+      "storage_temperature": []
+    }
+  },
+  "problems": []
+}

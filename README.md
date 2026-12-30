@@ -52,11 +52,14 @@ Units are kept as stated.
 ## Web page
 
 ```
-make app     # opens a local page
+make app     # local page: saved outputs, or upload a PDF
+make demo    # free: rebuild demo/, the results the public page shows
 ```
 
-Pick a saved output (free) or upload a PDF. Extraction only runs when you press the button, and it
-calls the API. Each value is shown with its converted unit, page, quote and quote check.
+Each value is shown with its converted unit, page, quote and quote check. Locally, extraction only
+runs when you press the button, and it calls the API. A deployed copy (without `ALLOW_EXTRACT=1`)
+shows only the five saved results in [demo/](demo/) and needs no API key. Those come from the
+single-call extractor, not the v1 or v2 runs scored below.
 
 ## Fields (25)
 
@@ -114,7 +117,7 @@ make eval-v1 eval-v2                              # free: score saved outputs ->
 
 ```
 pip install -r requirements-dev.txt
-make test        # 92 unit tests, under a second, never calls the API
+make test        # 135 unit tests, under a second, never calls the API
 ```
 
 ## Datasheets

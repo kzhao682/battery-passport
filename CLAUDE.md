@@ -55,7 +55,7 @@ its stated page.
 
 ## Tests
 
-`make test` (pytest, 92 tests, under a second) checks the code, not the model's accuracy; accuracy is
+`make test` (pytest, 135 tests, under a second) checks the code, not the model's accuracy; accuracy is
 the eval suite (Day 3+). Tests are free: `tests/conftest.py` replaces `anthropic.Anthropic` with a
 function that raises, so any accidental real API call fails the test instead of spending credits.
 No test uses a real datasheet or the network: quote checking runs on plain strings (`check_quotes`,
@@ -82,8 +82,11 @@ the package, one job per module; don't add `.py` files at the repo root.
   plausibility rules (Day 6+) belong here or in a sibling module.
 - `battery_passport/normalize.py`: Day 6 unit conversion (`normalize()`), added beside the stated
   value and unit, never replacing them. Target units are in its `CONVERSIONS` table.
-- `battery_passport/app.py`: Day 6 Streamlit page (`make app`). Saved outputs are free to view; its
+- `battery_passport/app.py`: Streamlit page. By default it shows only `demo/` and cannot call the API
+  (this is what is deployed). `make app` sets `ALLOW_EXTRACT=1`, adding saved outputs and upload; the
   Extract button calls the API, so ask Kevin before clicking it. Uploads save to `outputs/app/`.
+- `battery_passport/demo.py`: `make demo` (free) copies the labelled files' outputs and quote checks
+  into `demo/` (tracked). Rebuild it after re-extracting those files.
 - `battery_passport/cli.py`: argument parsing, `process_pdf()`, `run_batch()` and the summary.
   `__main__.py` makes `python -m battery_passport` work.
 - `battery_passport/extract_v1.py`: Day 4 plain-prompt baseline (`--gold --v1` -> `outputs/v1/`).

@@ -1,0 +1,255 @@
+{
+  "result": {
+    "general": {
+      "manufacturer": {
+        "value": "Contemporary Amperex Technology Co., Limited (CATL)",
+        "unit": null,
+        "conditions": null,
+        "page": 4,
+        "quote": "Means Contemporary Amperex Technology Co. Limited",
+        "confidence": "high",
+        "note": null,
+        "document_id": "CATL_CB310_280Ah.pdf"
+      },
+      "model": {
+        "value": "CB310",
+        "unit": null,
+        "conditions": null,
+        "page": 1,
+        "quote": "CB310",
+        "confidence": "high",
+        "note": "Cell Model on cover page; drawing title shows cell-71173-280Ah",
+        "document_id": "CATL_CB310_280Ah.pdf"
+      },
+      "battery_type": {
+        "value": "Cell, prismatic (rectangular)",
+        "unit": null,
+        "conditions": null,
+        "page": 4,
+        "quote": "本技术协议中的“产品”是指 CATL 生产的 280Ah 3.2V 储能用磷酸铁锂电池。",
+        "confidence": "medium",
+        "note": "Cell stated in the document; prismatic form factor inferred from the mechanical drawing, not stated in text",
+        "document_id": "CATL_CB310_280Ah.pdf"
+      },
+      "weight": {
+        "value": 5.34,
+        "unit": "Kg",
+        "conditions": null,
+        "page": 6,
+        "quote": "5.34±0.30Kg",
+        "confidence": "high",
+        "note": "Tolerance ±0.30 Kg",
+        "document_id": "CATL_CB310_280Ah.pdf"
+      },
+      "dimensions": {
+        "value": {
+          "width": 173.9,
+          "height": 207.2,
+          "thickness": 71.7
+        },
+        "unit": "mm",
+        "conditions": "300±20Kgf compression force, fresh cell (BOL)",
+        "page": 6,
+        "quote": "高度(Height)：207.2±0.8mm",
+        "confidence": "high",
+        "note": "Tolerance ±0.8 mm each; height includes terminal (Height with Terminal)",
+        "document_id": "CATL_CB310_280Ah.pdf"
+      }
+    },
+    "materials": {
+      "chemistry": {
+        "value": "LFP (lithium iron phosphate)",
+        "unit": null,
+        "conditions": null,
+        "page": 4,
+        "quote": "本技术协议中的“产品”是指 CATL 生产的 280Ah 3.2V 储能用磷酸铁锂电池。",
+        "confidence": "high",
+        "note": null,
+        "document_id": "CATL_CB310_280Ah.pdf"
+      },
+      "cathode_material": null,
+      "anode_material": null,
+      "electrolyte": null
+    },
+    "performance": {
+      "rated_capacity": [
+        {
+          "value": 280,
+          "unit": "Ah",
+          "conditions": "Standard charge and discharge procedure (2.2 & 2.3), 0.25P at 25±2°C",
+          "page": 5,
+          "quote": "280 Ah",
+          "confidence": "high",
+          "note": "Typical capacity; rate given as power rate 0.25P, not a C-rate",
+          "document_id": "CATL_CB310_280Ah.pdf"
+        }
+      ],
+      "nominal_voltage": {
+        "value": 3.2,
+        "unit": "V",
+        "conditions": null,
+        "page": 4,
+        "quote": "本技术协议中的“产品”是指 CATL 生产的 280Ah 3.2V 储能用磷酸铁锂电池。",
+        "confidence": "medium",
+        "note": "3.2V given in product definition, not in the specification table",
+        "document_id": "CATL_CB310_280Ah.pdf"
+      },
+      "min_voltage": {
+        "value": 2.5,
+        "unit": "V",
+        "conditions": "Cell temperature T>0°C; 2.0V for T≤0°C",
+        "page": 7,
+        "quote": "2.5V",
+        "confidence": "medium",
+        "note": "Discharge cut-off voltage 2.5V at T>0°C, 2.0V at T≤0°C",
+        "document_id": "CATL_CB310_280Ah.pdf"
+      },
+      "max_voltage": {
+        "value": 3.65,
+        "unit": "V",
+        "conditions": null,
+        "page": 7,
+        "quote": "单体电池最大 3.65V",
+        "confidence": "high",
+        "note": null,
+        "document_id": "CATL_CB310_280Ah.pdf"
+      },
+      "rated_energy": {
+        "value": 896,
+        "unit": "Wh",
+        "conditions": "Refer to 2.2 & 2.3 standard charge and discharge procedure",
+        "page": 5,
+        "quote": "896 Wh",
+        "confidence": "high",
+        "note": "Typical energy",
+        "document_id": "CATL_CB310_280Ah.pdf"
+      },
+      "max_charge_current": [
+        {
+          "value": 0.5,
+          "unit": "P",
+          "conditions": "Cell temperature 25-55°C, 0%~<100% SOC (0.35P at 20°C, 0.2P at 15°C, 0.1P at 10°C, 0.05P at 5°C, 0 at 0°C and 60°C)",
+          "page": 7,
+          "quote": "0 0.05 0.10 0.20 0.35 0.5 0.5 0.5 0.5 0",
+          "confidence": "medium",
+          "note": "Given as maximum charge power (P), not current; table columns are 0,5,10,15,20,25,45,50,55,60 °C",
+          "document_id": "CATL_CB310_280Ah.pdf"
+        }
+      ],
+      "max_discharge_current": [
+        {
+          "value": 0.5,
+          "unit": "P",
+          "conditions": "Maximum continuous discharge power",
+          "page": 7,
+          "quote": "0.5P",
+          "confidence": "high",
+          "note": "Given as power rate; temperature-dependent limits in table 2.2.6 on page 8",
+          "document_id": "CATL_CB310_280Ah.pdf"
+        },
+        {
+          "value": 500,
+          "unit": "A",
+          "conditions": "10 s pulse under any state of charge; temperature rise ≤5°C",
+          "page": 8,
+          "quote": "在任何充电状态下，每个电池以 500A 电流放电 10 秒",
+          "confidence": "high",
+          "note": "Pulse discharge test condition for temperature rise",
+          "document_id": "CATL_CB310_280Ah.pdf"
+        }
+      ],
+      "internal_resistance": [
+        {
+          "value": 0.17,
+          "unit": "mΩ",
+          "conditions": "AC 1 kHz, fresh cell, 40% SOC",
+          "page": 5,
+          "quote": "0.17±0.05mΩ",
+          "confidence": "high",
+          "note": "Tolerance ±0.05 mΩ",
+          "document_id": "CATL_CB310_280Ah.pdf"
+        }
+      ],
+      "self_discharge_rate": {
+        "value": 3.0,
+        "unit": "%/month",
+        "conditions": "Cell after 3 months from shipping, standard charged to 40% SOC, stored at 25±2°C",
+        "page": 6,
+        "quote": "Per month ≤3.0%",
+        "confidence": "high",
+        "note": "Maximum (≤3.0%)",
+        "document_id": "CATL_CB310_280Ah.pdf"
+      },
+      "round_trip_efficiency": null
+    },
+    "durability": {
+      "cycle_life": [
+        {
+          "value": 6000,
+          "unit": "cycles",
+          "conditions": "25±2°C, standard charge and discharge method under 300±20Kgf preload",
+          "page": 6,
+          "quote": "≥6000Cycles",
+          "confidence": "medium",
+          "note": "End-of-life capacity for the 6000 cycles is not stated explicitly; section 3.2 refers to this item for life determination",
+          "document_id": "CATL_CB310_280Ah.pdf"
+        }
+      ],
+      "end_of_life_threshold": {
+        "value": 60,
+        "unit": "% of typical capacity",
+        "conditions": "@25°C; 168Ah; or internal resistance exceeding 200% of initial",
+        "page": 9,
+        "quote": "容量小于等于标称容量 60%(25°C)",
+        "confidence": "medium",
+        "note": "Stop-use criterion in end of life management; not explicitly tied to the 6000-cycle figure",
+        "document_id": "CATL_CB310_280Ah.pdf"
+      },
+      "calendar_life": null
+    },
+    "operating_conditions": {
+      "charge_temperature": {
+        "value": {
+          "min": 0,
+          "max": 60
+        },
+        "unit": "°C",
+        "conditions": "Cell temperature; standard charge 25±2°C",
+        "page": 7,
+        "quote": "0~60°C",
+        "confidence": "high",
+        "note": "Absolute charging temperature",
+        "document_id": "CATL_CB310_280Ah.pdf"
+      },
+      "discharge_temperature": {
+        "value": {
+          "min": -20,
+          "max": 60
+        },
+        "unit": "°C",
+        "conditions": "Cell temperature",
+        "page": 7,
+        "quote": "-20~60°C",
+        "confidence": "high",
+        "note": "Absolute discharge temperature",
+        "document_id": "CATL_CB310_280Ah.pdf"
+      },
+      "storage_temperature": [
+        {
+          "value": {
+            "min": -30,
+            "max": 60
+          },
+          "unit": "°C",
+          "conditions": "Storage ambient humidity ≤85% RH, no condensation; for storage over 30 days adjust SOC to about 50% every 3 months (recommended)",
+          "page": 6,
+          "quote": "-30~60°C",
+          "confidence": "medium",
+          "note": "No allowed duration stated for this range",
+          "document_id": "CATL_CB310_280Ah.pdf"
+        }
+      ]
+    }
+  },
+  "problems": []
+}

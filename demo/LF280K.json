@@ -1,0 +1,259 @@
+{
+  "result": {
+    "general": {
+      "manufacturer": {
+        "value": "EVE Energy Co., Ltd",
+        "unit": null,
+        "conditions": null,
+        "page": 1,
+        "quote": "EVE Energy Co., Ltd",
+        "confidence": "high",
+        "note": null,
+        "document_id": "LF280K.pdf"
+      },
+      "model": {
+        "value": "LF280K",
+        "unit": null,
+        "conditions": null,
+        "page": 5,
+        "quote": "2.2 Model：LF280K.",
+        "confidence": "high",
+        "note": null,
+        "document_id": "LF280K.pdf"
+      },
+      "battery_type": {
+        "value": "Cell, aluminum shell (prismatic, inferred from drawing)",
+        "unit": null,
+        "conditions": null,
+        "page": 5,
+        "quote": "2.1 Description：LFP Li-ion Power Battery with aluminum shell.",
+        "confidence": "medium",
+        "note": "Form factor 'prismatic' is not stated in text; inferred from the drawing and aluminum shell. Document calls it a cell in section 9 'Handling of Cells'.",
+        "document_id": "LF280K.pdf"
+      },
+      "weight": {
+        "value": 5220,
+        "unit": "g",
+        "conditions": null,
+        "page": 6,
+        "quote": "5220g±200g",
+        "confidence": "high",
+        "note": "Tolerance ±200 g",
+        "document_id": "LF280K.pdf"
+      },
+      "dimensions": {
+        "value": {
+          "width": 173.6,
+          "thickness": 72.0,
+          "height": 207.5
+        },
+        "unit": "mm",
+        "conditions": "Thickness at 30% SOC (72.0±1.0 mm); 72.0±0.5 mm at 100% SOC",
+        "page": 5,
+        "quote": "207.5±0.5mm",
+        "confidence": "medium",
+        "note": "Width 173.6±0.3, thickness 72.0±1.0 (30% SOC), total height 207.5±0.5 including terminals; body height H1 204.6±0.5 excluding terminals.",
+        "document_id": "LF280K.pdf"
+      }
+    },
+    "materials": {
+      "chemistry": {
+        "value": "LFP",
+        "unit": null,
+        "conditions": null,
+        "page": 5,
+        "quote": "Rechargeable LFP Power Battery with aluminum shell (3.2V",
+        "confidence": "high",
+        "note": null,
+        "document_id": "LF280K.pdf"
+      },
+      "cathode_material": null,
+      "anode_material": null,
+      "electrolyte": null
+    },
+    "performance": {
+      "rated_capacity": [
+        {
+          "value": 280.0,
+          "unit": "Ah",
+          "conditions": "0.5C discharge, 2.5V cut-off, (25±2)℃ (typical capacity)",
+          "page": 6,
+          "quote": "280.0 Ah @ 0.5C",
+          "confidence": "high",
+          "note": "Minimum capacity is also stated as 280.0 Ah @ 0.5C discharge",
+          "document_id": "LF280K.pdf"
+        }
+      ],
+      "nominal_voltage": {
+        "value": 3.2,
+        "unit": "V",
+        "conditions": "Under 0.5CA cc-discharge",
+        "page": 6,
+        "quote": "3.2V",
+        "confidence": "high",
+        "note": null,
+        "document_id": "LF280K.pdf"
+      },
+      "min_voltage": {
+        "value": 2.5,
+        "unit": "V",
+        "conditions": "Discharge cut-off voltage",
+        "page": 6,
+        "quote": "2.5V",
+        "confidence": "high",
+        "note": "Section 6.1 uses 2.0V cut-off for -20℃ discharge test",
+        "document_id": "LF280K.pdf"
+      },
+      "max_voltage": {
+        "value": 3.65,
+        "unit": "V",
+        "conditions": "Charge cut-off voltage (CC-CV)",
+        "page": 6,
+        "quote": "3.65V",
+        "confidence": "high",
+        "note": null,
+        "document_id": "LF280K.pdf"
+      },
+      "rated_energy": null,
+      "max_charge_current": [
+        {
+          "value": 1,
+          "unit": "C",
+          "conditions": "CC-CV, under 0℃～45℃",
+          "page": 6,
+          "quote": "The maximum charge current of",
+          "confidence": "medium",
+          "note": "Remark says max charge current does not exceed 1C under 0℃～45℃.",
+          "document_id": "LF280K.pdf"
+        }
+      ],
+      "max_discharge_current": [
+        {
+          "value": 1,
+          "unit": "C",
+          "conditions": "Continuous, cut-off 2.5V; stated as preference value",
+          "page": 6,
+          "quote": "Preference value.",
+          "confidence": "medium",
+          "note": "No pulse discharge current given. Section 9.2.1 refers to 'maximum charging current' for discharge, a likely typo.",
+          "document_id": "LF280K.pdf"
+        }
+      ],
+      "internal_resistance": [
+        {
+          "value": 0.25,
+          "unit": "mOhm",
+          "conditions": "AC 1 kHz, 30% SOC; maximum value (≤)",
+          "page": 10,
+          "quote": "≤0.25mΩ",
+          "confidence": "high",
+          "note": "Stated as upper limit. Also listed as AC impedance resistance ≤0.25mΩ on page 6.",
+          "document_id": "LF280K.pdf"
+        }
+      ],
+      "self_discharge_rate": {
+        "value": 95,
+        "unit": "%",
+        "conditions": "Capacity retention after 30 days open circuit at RT, after standard charge; discharge 1.0C to 2.5V",
+        "page": 9,
+        "quote": "Capacity Retention≥95％",
+        "confidence": "medium",
+        "note": "Minimum retention requirement; capacity recovery ≥97%",
+        "document_id": "LF280K.pdf"
+      },
+      "round_trip_efficiency": null
+    },
+    "durability": {
+      "cycle_life": [
+        {
+          "value": 6000,
+          "unit": "cycles",
+          "conditions": "(25±2)℃, 0.5C discharge to 2.5V, 300kgf force (without fixture), end at 80% of initial capacity",
+          "page": 9,
+          "quote": "≥6000cycle (Without fixture)",
+          "confidence": "high",
+          "note": "Minimum requirement",
+          "document_id": "LF280K.pdf"
+        },
+        {
+          "value": 2500,
+          "unit": "cycles",
+          "conditions": "(45±2)℃, 0.5C discharge to 2.5V, 300kgf force (without fixture), end at 80% of initial capacity",
+          "page": 9,
+          "quote": "≥2500cycle (Without fixture)",
+          "confidence": "high",
+          "note": "Minimum requirement",
+          "document_id": "LF280K.pdf"
+        }
+      ],
+      "end_of_life_threshold": {
+        "value": 80,
+        "unit": "% of initial capacity",
+        "conditions": "Cycle life ends when capacity decreases to 80% of initial capacity",
+        "page": 10,
+        "quote": "the capacity decrease to 80% of the initial capacity.",
+        "confidence": "high",
+        "note": null,
+        "document_id": "LF280K.pdf"
+      },
+      "calendar_life": null
+    },
+    "operating_conditions": {
+      "charge_temperature": {
+        "value": {
+          "min": 0,
+          "max": 55
+        },
+        "unit": "degC",
+        "conditions": "Charging temperature; max charge current limited to 1C under 0～45℃",
+        "page": 6,
+        "quote": "0℃~55℃",
+        "confidence": "high",
+        "note": "Section 9.1.3 also gives 0 ℃~55℃",
+        "document_id": "LF280K.pdf"
+      },
+      "discharge_temperature": {
+        "value": {
+          "min": -20,
+          "max": 55
+        },
+        "unit": "degC",
+        "conditions": "Capacity loss within tolerance at specified temperature range",
+        "page": 6,
+        "quote": "-20℃~55℃",
+        "confidence": "high",
+        "note": null,
+        "document_id": "LF280K.pdf"
+      },
+      "storage_temperature": [
+        {
+          "value": {
+            "min": -20,
+            "max": 45
+          },
+          "unit": "degC",
+          "conditions": "Storage up to one month",
+          "page": 6,
+          "quote": "-20℃~45℃",
+          "confidence": "high",
+          "note": null,
+          "document_id": "LF280K.pdf"
+        },
+        {
+          "value": {
+            "min": 0,
+            "max": 35
+          },
+          "unit": "degC",
+          "conditions": "Storage up to one year",
+          "page": 6,
+          "quote": "0℃~35℃",
+          "confidence": "high",
+          "note": "Section 8.1 also recommends 0℃~35℃ for storage longer than 1 month",
+          "document_id": "LF280K.pdf"
+        }
+      ]
+    }
+  },
+  "problems": []
+}
