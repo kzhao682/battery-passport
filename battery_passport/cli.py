@@ -24,15 +24,24 @@ from .validate import validate, verify_quotes
 DEVSET_PATH = Path("evals/devset.json")
 
 
-def process_pdf(pdf_path: Path, out_dir: Path, *, verify: bool, verify_only: bool, force: bool,
-                extractor=None) -> dict:
+def process_pdf(
+    pdf_path: Path, out_dir: Path, *, verify: bool, verify_only: bool, force: bool, extractor=None
+) -> dict:
     """Extract (or reuse saved output for) one PDF and return a summary record. Never raises.
 
     status: "extracted" (API call made), "reused" (saved output kept), "missing" (--verify-only
     but no saved output) or "failed".
     """
-    rec = {"file": pdf_path.name, "status": "extracted", "error": None, "warnings": [],
-           "verify_failures": [], "quotes_checked": None, "input_tokens": 0, "output_tokens": 0}
+    rec = {
+        "file": pdf_path.name,
+        "status": "extracted",
+        "error": None,
+        "warnings": [],
+        "verify_failures": [],
+        "quotes_checked": None,
+        "input_tokens": 0,
+        "output_tokens": 0,
+    }
     out_path = out_dir / f"{pdf_path.stem}.json"
     try:
         if verify_only or (out_path.exists() and not force):
@@ -63,7 +72,11 @@ def run_batch(args: argparse.Namespace) -> int:
     if args.devset or gold:
         if not DEVSET_PATH.exists():
             sys.exit(f"{DEVSET_PATH} not found")
-        wanted = label_files() if gold else [e["file"] for e in json.loads(DEVSET_PATH.read_text())["files"]]
+        wanted = (
+            label_files()
+            if gold
+            else [e["file"] for e in json.loads(DEVSET_PATH.read_text())["files"]]
+        )
         missing = sorted(set(wanted) - {p.name for p in pdfs})
         if missing:
             sys.exit(f"Devset files not found in {args.dir}: {', '.join(missing)}")
@@ -81,12 +94,21 @@ def run_batch(args: argparse.Namespace) -> int:
             will_call_api = not args.verify_only and (args.force or not out_exists)
             if will_call_api and args.limit is not None and api_calls >= args.limit:
                 continue  # --limit reached: leave the rest for a later run
-            rec = process_pdf(pdf, out_dir, verify=args.verify, verify_only=args.verify_only,
-                              force=args.force, extractor=extractor)
+            rec = process_pdf(
+                pdf,
+                out_dir,
+                verify=args.verify,
+                verify_only=args.verify_only,
+                force=args.force,
+                extractor=extractor,
+            )
             api_calls += rec["status"] in ("extracted", "failed") and will_call_api
             records.append(rec)
-            flags = (f"{len(rec['warnings'])} warn, {len(rec['verify_failures'])} verify-fail"
-                     if rec["status"] != "failed" else rec["error"])
+            flags = (
+                f"{len(rec['warnings'])} warn, {len(rec['verify_failures'])} verify-fail"
+                if rec["status"] != "failed"
+                else rec["error"]
+            )
             print(f"[{i}/{len(pdfs)}] {pdf.name}: {rec['status']} ({flags})", file=sys.stderr)
     except KeyboardInterrupt:
         print("\nInterrupted: printing summary of what finished.", file=sys.stderr)
@@ -97,19 +119,25 @@ def run_batch(args: argparse.Namespace) -> int:
     for r in records:
         tokens = f"{r['input_tokens']}/{r['output_tokens']}" if r["input_tokens"] else "-"
         vfail = len(r["verify_failures"]) if r["quotes_checked"] is not None else "-"
-        print(f"{r['file']:<{width}}  {r['status']:<9}  {len(r['warnings']):>4}  {vfail!s:>5}  {tokens}")
+        print(
+            f"{r['file']:<{width}}  {r['status']:<9}  {len(r['warnings']):>4}  {vfail!s:>5}  {tokens}"
+        )
 
     count = lambda s: sum(1 for r in records if r["status"] == s)
     n_warn = sum(1 for r in records if r["warnings"])
     n_vfail = sum(1 for r in records if r["verify_failures"])
     tin = sum(r["input_tokens"] for r in records)
     tout = sum(r["output_tokens"] for r in records)
-    print(f"\n{len(records)}/{len(pdfs)} processed: {count('extracted')} extracted, "
-          f"{count('reused')} reused, {count('missing')} missing output, {count('failed')} failed")
+    print(
+        f"\n{len(records)}/{len(pdfs)} processed: {count('extracted')} extracted, "
+        f"{count('reused')} reused, {count('missing')} missing output, {count('failed')} failed"
+    )
     print(f"{n_warn} with validation warnings, {n_vfail} with quote-verification failures")
     print(f"Tokens used this run: {tin:,} in, {tout:,} out")
     if len(records) < len(pdfs):
-        print(f"{len(pdfs) - len(records)} not processed (--limit or interrupt); re-run to continue")
+        print(
+            f"{len(pdfs) - len(records)} not processed (--limit or interrupt); re-run to continue"
+        )
     for r in records:
         if r["status"] == "failed":
             print(f"FAILED {r['file']}: {r['error']}")
@@ -117,32 +145,69 @@ def run_batch(args: argparse.Namespace) -> int:
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "_batch_summary.json").write_text(json.dumps(records, indent=2, ensure_ascii=False))
     print(f"Details in {out_dir / '_batch_summary.json'}", file=sys.stderr)
-    return 1 if count("failed") or n_vfail else 0
+    return 1 if count("failed") or count("missing") or n_vfail else 0
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(prog="python -m battery_passport", description="Extract battery passport fields from datasheet PDFs.")
-    parser.add_argument("pdf", type=Path, nargs="?", help="path to the datasheet PDF (omit with --all/--devset)")
-    parser.add_argument("--verify", action="store_true",
-                        help="after extracting, check each quote appears on its stated page")
-    parser.add_argument("--verify-only", action="store_true",
-                        help="skip the API call; verify the existing outputs/<name>.json against the PDF")
-    parser.add_argument("--all", action="store_true",
-                        help="batch mode: process every PDF in --dir, skipping ones that already have output")
-    parser.add_argument("--devset", action="store_true",
-                        help="batch mode on only the files listed in evals/devset.json")
-    parser.add_argument("--gold", action="store_true",
-                        help="batch mode on only the hand-labelled files (label_day3 in evals/devset.json)")
-    parser.add_argument("--v1", action="store_true",
-                        help="batch mode: use the plain v1 baseline prompt; saves to outputs/v1/")
-    parser.add_argument("--v2", action="store_true",
-                        help="batch mode: structured-outputs extractor, one call per field group; saves to outputs/v2/")
-    parser.add_argument("--dir", type=Path, default=Path("documents"),
-                        help="folder of PDFs for --all/--devset (default: documents)")
-    parser.add_argument("--limit", type=int, metavar="N",
-                        help="in batch mode: make at most N new API calls this run")
-    parser.add_argument("--force", action="store_true",
-                        help="in batch mode: re-extract even if outputs/<name>.json exists")
+    parser = argparse.ArgumentParser(
+        prog="python -m battery_passport",
+        description="Extract battery passport fields from datasheet PDFs.",
+    )
+    parser.add_argument(
+        "pdf", type=Path, nargs="?", help="path to the datasheet PDF (omit with --all/--devset)"
+    )
+    parser.add_argument(
+        "--verify",
+        action="store_true",
+        help="after extracting, check each quote appears on its stated page",
+    )
+    parser.add_argument(
+        "--verify-only",
+        action="store_true",
+        help="skip the API call; verify the existing outputs/<name>.json against the PDF",
+    )
+    parser.add_argument(
+        "--all",
+        action="store_true",
+        help="batch mode: process every PDF in --dir, skipping ones that already have output",
+    )
+    parser.add_argument(
+        "--devset",
+        action="store_true",
+        help="batch mode on only the files listed in evals/devset.json",
+    )
+    parser.add_argument(
+        "--gold",
+        action="store_true",
+        help="batch mode on only the hand-labelled files (label_day3 in evals/devset.json)",
+    )
+    parser.add_argument(
+        "--v1",
+        action="store_true",
+        help="batch mode: use the plain v1 baseline prompt; saves to outputs/v1/",
+    )
+    parser.add_argument(
+        "--v2",
+        action="store_true",
+        help="batch mode: structured-outputs extractor, one call per field group; saves to outputs/v2/",
+    )
+    parser.add_argument(
+        "--dir",
+        type=Path,
+        default=Path("documents"),
+        help="folder of PDFs for --all/--devset (default: documents)",
+    )
+    parser.add_argument(
+        "--limit",
+        type=int,
+        metavar="N",
+        help="in batch mode: make at most N new API calls this run",
+    )
+    parser.add_argument(
+        "--force",
+        action="store_true",
+        help="in batch mode: re-extract even if outputs/<name>.json exists",
+    )
     args = parser.parse_args()
 
     batch = args.all or args.devset or args.gold
@@ -184,6 +249,9 @@ def main() -> None:
         problems, checked = verify_quotes(result, pdf_path)
         for problem in problems:
             print(f"VERIFY FAILED: {problem}", file=sys.stderr)
-        print(f"Verified {checked - len(problems)}/{checked} quotes against {pdf_path}", file=sys.stderr)
+        print(
+            f"Verified {checked - len(problems)}/{checked} quotes against {pdf_path}",
+            file=sys.stderr,
+        )
         if problems:
             sys.exit(1)

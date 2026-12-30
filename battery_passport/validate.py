@@ -31,8 +31,25 @@ def iter_raw_evidence(result: dict):
                         yield f"{group}.{name}[{i}]", ev
 
 
+def _unknown_names(result: dict) -> list[str]:
+    """Group and field names that aren't in the schema (Pydantic silently ignores them)."""
+    problems = []
+    for group, fields in result.items():
+        info = DatasheetExtraction.model_fields.get(group)
+        if info is None:
+            problems.append(f"{group}: unknown group")
+        elif isinstance(fields, dict):
+            problems += [
+                f"{group}.{name}: unknown field"
+                for name in fields
+                if name not in info.annotation.model_fields
+            ]
+    return problems
+
+
 def validate(result: dict) -> list[str]:
     """Return a list of problems with the result's shape (empty if all good)."""
+    unknown = _unknown_names(result)
     try:
         parsed = DatasheetExtraction.model_validate(result)
     except ValidationError as e:
@@ -45,9 +62,9 @@ def validate(result: dict) -> list[str]:
                 seen.add(key)
                 shown = loc[: loc.index("value") + 1] if "value" in loc else loc
                 problems.append(f"{'.'.join(str(p) for p in shown)}: {err['msg']}")
-        return problems
+        return unknown + problems
 
-    problems = []
+    problems = unknown
     for group, group_value in parsed:
         for name, item in group_value:
             path = f"{group}.{name}"
@@ -101,6 +118,9 @@ def check_quotes(result: dict, page_texts: list[str]) -> tuple[list[str], int]:
             problems.append(f"{key}: page {page} is outside the document (1-{len(pages)})")
             continue
         parts = [_norm(p) for p in re.split(r"\.\.\.|…", quote) if p.strip()]
+        if not parts:
+            problems.append(f"{key}: quote is empty after normalisation")
+            continue
         if all(p in pages[page - 1] for p in parts):
             continue
         found = [i + 1 for i, t in enumerate(pages) if all(p in t for p in parts)]

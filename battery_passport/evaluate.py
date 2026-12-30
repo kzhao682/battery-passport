@@ -231,6 +231,11 @@ def main(argv: list[str]) -> int:
         outputs_dir = Path(argv[argv.index("--outputs-dir") + 1])
     res = run(outputs_dir=outputs_dir)
     print_report(res)
+    missing = [name for name, f in res["files"].items() if "error" in f]
+    if missing:  # a partial score must not look like a full one or replace a saved result
+        print(f"\nINCOMPLETE: no output for {', '.join(missing)}; "
+              "OVERALL covers only the other files. Not saved.", file=sys.stderr)
+        return 1
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     target = RESULTS_DIR / f"{outputs_dir.name}.json"
     target.write_text(json.dumps(res, indent=2, ensure_ascii=False) + "\n")

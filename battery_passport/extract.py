@@ -130,9 +130,14 @@ def ask_claude(pdf_path: Path, prompt: str, max_tokens: int = 8192) -> tuple[str
 
     if response.stop_reason == "max_tokens":
         raise ExtractionError("response was cut off at max_tokens; raise max_tokens in extract()")
+    if response.stop_reason == "refusal":
+        raise ExtractionError("stop_reason=refusal; the model declined this request")
 
     # The response may begin with a thinking block; take the text block.
-    text = next(b.text for b in response.content if b.type == "text").strip()
+    text = next((b.text for b in response.content if b.type == "text"), None)
+    if text is None:
+        raise ExtractionError(f"stop_reason={response.stop_reason}; no text in the reply")
+    text = text.strip()
     usage = {
         "input_tokens": response.usage.input_tokens,
         "output_tokens": response.usage.output_tokens,

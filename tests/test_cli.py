@@ -37,8 +37,15 @@ def calls(monkeypatch):
 
 
 def batch_args(**overrides):
-    args = dict(dir=Path("documents"), devset=False, all=True, limit=None, force=False,
-                verify=False, verify_only=False)
+    args = dict(
+        dir=Path("documents"),
+        devset=False,
+        all=True,
+        limit=None,
+        force=False,
+        verify=False,
+        verify_only=False,
+    )
     return argparse.Namespace(**{**args, **overrides})
 
 
@@ -119,3 +126,8 @@ def test_devset_with_a_missing_file_exits_with_a_clear_message(work, calls):
     with pytest.raises(SystemExit) as exc:
         cli.run_batch(batch_args(devset=True, all=False))
     assert "nope.pdf" in str(exc.value) and calls == []
+
+
+def test_verify_only_batch_fails_when_output_is_missing(work, calls):
+    assert cli.run_batch(batch_args(verify_only=True)) == 1
+    assert calls == []
