@@ -144,3 +144,33 @@ def test_verify_only_checks_saved_quotes_without_extracting(work, calls, monkeyp
     monkeypatch.setattr(cli, "verify_quotes", lambda result, pdf: (["bad quote"], 1))
     assert cli.run_batch(batch_args(verify_only=True)) == 1
     assert calls == []
+
+
+def run_main(monkeypatch, *argv):
+    monkeypatch.setattr("sys.argv", ["battery_passport", *argv])
+    cli.main()
+
+
+def test_single_file_extracts_saves_then_verify_only_reuses(work, calls, monkeypatch):
+    run_main(monkeypatch, "documents/a.pdf")
+    assert json.loads((work / "outputs" / "a.json").read_text()) == CANNED
+    monkeypatch.setattr(cli, "verify_quotes", lambda result, pdf: ([], 1))
+    run_main(monkeypatch, "documents/a.pdf", "--verify-only")
+    assert calls == ["a.pdf"]  # --verify-only made no second call
+
+
+def test_single_file_verify_failure_exits_1(work, calls, monkeypatch):
+    monkeypatch.setattr(cli, "verify_quotes", lambda result, pdf: (["bad quote"], 1))
+    with pytest.raises(SystemExit) as exc:
+        run_main(monkeypatch, "documents/a.pdf", "--verify")
+    assert exc.value.code == 1
+
+
+@pytest.mark.parametrize(
+    "argv",
+    [[], ["documents/a.pdf", "--all"], ["documents/a.pdf", "--force"], ["--all", "--v1", "--v2"]],
+)
+def test_conflicting_arguments_are_rejected_before_any_call(work, calls, monkeypatch, argv):
+    with pytest.raises(SystemExit) as exc:
+        run_main(monkeypatch, *argv)
+    assert exc.value.code == 2 and calls == []

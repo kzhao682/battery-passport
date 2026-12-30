@@ -44,7 +44,7 @@ Batch mode runs every PDF in `documents/` (sequentially; one bad file never stop
 
 Existing `outputs/<name>.json` is reused (resume-friendly), so `--limit` only counts new API
 calls. Each run prints a summary table and writes `outputs/_batch_summary.json` (skip files
-starting with `_` when aggregating outputs). Exit code is 1 on any failure or verify failure.
+starting with `_` when aggregating outputs). Exit code is 1 on any failure, verify failure or (with `--verify-only`) missing output.
 Try `--limit 3` first: each file is roughly 5k-50k input tokens.
 
 Needs `ANTHROPIC_API_KEY` in `.env` (see `.env.example`). `--verify` exits 1 if any quote is not on
@@ -52,10 +52,11 @@ its stated page.
 
 ## Tests
 
-`make test` (pytest, ~40 tests, under a second) checks the code, not the model's accuracy; accuracy is
+`make test` (pytest, 92 tests, under a second) checks the code, not the model's accuracy; accuracy is
 the eval suite (Day 3+). Tests are free: `tests/conftest.py` replaces `anthropic.Anthropic` with a
 function that raises, so any accidental real API call fails the test instead of spending credits.
-No test uses a real PDF or the network: quote checking runs on plain strings (`check_quotes`), and
+No test uses a real datasheet or the network: quote checking runs on plain strings (`check_quotes`,
+plus one generated PDF for `verify_quotes`), and
 `tests/test_cli.py` mocks `extract`. Keep it that way: never add a test that calls the API, and when
 you fix a bug, add a small regression test (see `test_glyph_name_oslash_matches_diameter_sign`).
 Install test deps with `pip install -r requirements-dev.txt`.

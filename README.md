@@ -105,7 +105,7 @@ make eval-v1 eval-v2                              # free: score saved outputs ->
 
 ```
 pip install -r requirements-dev.txt
-make test        # ~40 unit tests, under a second, never calls the API
+make test        # 92 unit tests, under a second, never calls the API
 ```
 
 ## Datasheets

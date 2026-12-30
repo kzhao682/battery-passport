@@ -143,7 +143,7 @@ class DatasheetExtraction(BaseModel):
 # ---------- constants shared by extract.py and the eval scripts ----------
 
 # Fields whose value must be a number (or Range/Dimensions), never free text. Evidence.value
-# also allows str (for things like chemistry), so this is checked separately in extract.validate().
+# also allows str (for things like chemistry), so this is checked separately in validate.validate().
 NUMERIC_PATHS = {
     "general.weight",
     "performance.nominal_voltage",
