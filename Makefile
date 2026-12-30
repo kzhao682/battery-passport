@@ -1,6 +1,6 @@
 PY = .venv/bin/python
 
-.PHONY: setup schema devset devset-verify verify batch test labels eval v1 eval-v1 v2 eval-v2
+.PHONY: setup schema devset devset-verify verify batch test labels eval v1 eval-v1 v2 eval-v2 app
 
 setup:            ## create the venv and install dependencies
 	python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
@@ -22,6 +22,9 @@ batch:            ## all PDFs in documents/, 5 new API calls at a time
 
 test:             ## free: unit tests, never calls the API
 	$(PY) -m pytest -q
+
+app:              ## upload page; opening saved outputs is free, the Extract button calls the API
+	$(PY) -m streamlit run battery_passport/app.py
 
 labels:           ## free: write blank gold-label templates for the Day 3 files (never overwrites)
 	$(PY) -m battery_passport.labels

@@ -1,0 +1,6 @@
+# Local only, so nobody else on the network can trigger a paid extraction.
+[server]
+address = "localhost"
+
+[browser]
+gatherUsageStats = false

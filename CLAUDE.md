@@ -16,6 +16,9 @@ battery passport: each field has a value, unit, page number and a verbatim quote
 - Never modify files in tests/ or evals/labels/ unless I explicitly ask.
 - If a test seems wrong, stop and explain why instead of changing it.
 - Never add skip/xfail, broad try/except, or mocks of the function under test.
+- Never modify existing test assertions to make a failing test pass unless explicitly asked.
+- Write parameterized/table-driven tests only; cap new tests at 5 cases per function.
+- Never hardcode specific test inputs in production code.
 - After changes, report: tests run, pass/fail counts, and any test files touched.
 
 ## Run
@@ -77,6 +80,10 @@ the package, one job per module; don't add `.py` files at the repo root.
 - `battery_passport/validate.py`: plain-Python checks, no AI: `validate()` (shape against the
   schema) and `verify_quotes()` (each quote appears on its stated page). Normalization and
   plausibility rules (Day 6+) belong here or in a sibling module.
+- `battery_passport/normalize.py`: Day 6 unit conversion (`normalize()`), added beside the stated
+  value and unit, never replacing them. Target units are in its `CONVERSIONS` table.
+- `battery_passport/app.py`: Day 6 Streamlit page (`make app`). Saved outputs are free to view; its
+  Extract button calls the API, so ask Kevin before clicking it. Uploads save to `outputs/app/`.
 - `battery_passport/cli.py`: argument parsing, `process_pdf()`, `run_batch()` and the summary.
   `__main__.py` makes `python -m battery_passport` work.
 - `battery_passport/extract_v1.py`: Day 4 plain-prompt baseline (`--gold --v1` -> `outputs/v1/`).

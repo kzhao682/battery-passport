@@ -49,6 +49,15 @@ Values that depend on test conditions (capacity, cycle life, currents) are lists
 condition. If the datasheet doesn't state a value it is `null`; nothing is guessed or calculated.
 Units are kept as stated.
 
+## Web page
+
+```
+make app     # opens a local page
+```
+
+Pick a saved output (free) or upload a PDF. Extraction only runs when you press the button, and it
+calls the API. Each value is shown with its converted unit, page, quote and quote check.
+
 ## Fields (25)
 
 - **General:** manufacturer, model, battery type, weight, dimensions
