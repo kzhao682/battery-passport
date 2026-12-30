@@ -20,7 +20,7 @@ from pathlib import Path
 from typing import Literal, Optional, Union, get_origin
 
 import anthropic
-from pydantic import ConfigDict, create_model
+from pydantic import ConfigDict, ValidationError, create_model
 
 from .extract import MODEL, ExtractionError, build_prompt
 from .schema import DatasheetExtraction, Dimensions, Evidence, Range
@@ -62,6 +62,20 @@ def api_group_model(group: str):
     return create_model(src.__name__, __config__=_STRICT, **fields)
 
 
+def _parse_reply(response, group: str, group_model) -> dict:
+    """One group's reply as a dict. Raises ExtractionError naming the group and stop_reason."""
+    where = f"{group}: stop_reason={response.stop_reason}"
+    if response.stop_reason in ("max_tokens", "refusal"):
+        raise ExtractionError(f"{where}; output may not match the schema")
+    text = next((b.text for b in response.content if b.type == "text"), None)
+    if text is None:
+        raise ExtractionError(f"{where}; no text in the reply")
+    try:
+        return group_model.model_validate_json(text).model_dump(mode="json")
+    except ValidationError as e:
+        raise ExtractionError(f"{where}; reply does not match the schema: {e}") from e
+
+
 def extract_v2(pdf_path: Path) -> tuple[dict, dict]:
     """Returns (result, usage summed over the group calls)."""
     pdf_data = base64.standard_b64encode(pdf_path.read_bytes()).decode("utf-8")
@@ -69,7 +83,10 @@ def extract_v2(pdf_path: Path) -> tuple[dict, dict]:
     result: dict = {}
     usage = dict.fromkeys(USAGE_KEYS, 0)
     for group in DatasheetExtraction.model_fields:
-        response = client.messages.parse(
+        group_model = api_group_model(group)
+        # create(), not parse(): parse() validates the reply before stop_reason can be checked, so a
+        # truncated or refused reply would surface as a bare ValidationError.
+        response = client.messages.create(
             model=MODEL,
             max_tokens=16000,
             messages=[
@@ -84,13 +101,11 @@ def extract_v2(pdf_path: Path) -> tuple[dict, dict]:
                     ],
                 }
             ],
-            output_format=api_group_model(group),
+            output_config={
+                "format": {"type": "json_schema", "schema": anthropic.transform_schema(group_model)}
+            },
         )
-        if response.stop_reason in ("max_tokens", "refusal"):
-            raise ExtractionError(f"{group}: stop_reason={response.stop_reason}; output may not match the schema")
-        if response.parsed_output is None:
-            raise ExtractionError(f"{group}: no parsed output returned")
-        result[group] = response.parsed_output.model_dump(mode="json")
+        result[group] = _parse_reply(response, group, group_model)
         for key in USAGE_KEYS:
             usage[key] += getattr(response.usage, key, 0) or 0
     for _, ev in iter_raw_evidence(result):
