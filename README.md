@@ -4,6 +4,8 @@ Extract EU battery passport fields from a battery cell datasheet PDF using the C
 field comes back with its value, unit, the page it was found on, and a verbatim quote, and a
 verification step checks that each quote really appears on that page.
 
+**Live demo:** <https://battery-passport.streamlit.app/> (saved results from five datasheets)
+
 ## Setup
 
 ```
